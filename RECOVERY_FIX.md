@@ -1,0 +1,6 @@
+# AI Movie Studio V0.1.4 — targeted Stage 05 transient recovery
+Requires V0.1.3. Replaces only `studio/stages/05_gemini_movie_analysis.py`, adds an isolated test and this guide. Stop worker before copying. Back up the old file. Extract into the project root, not a nested directory. Rebuild `docker compose up -d --build --force-recreate worker`. Resume the existing job via the web UI. Do not delete project data, change the model, or change the original batch size.
+
+The original 25-scene batch plan and cache identity are unchanged. HTTP 503/504 and read timeouts in scene requests trigger splitting after three attempts, up to two levels, stopping at five scenes or fewer or the depth limit. Existing sequential character state is carried through halves; the existing outer loop commits the original batch only when both halves return. A stopped batch is rolled back and incomplete sub-batches may need to be repeated. Quota and invalid-key handling unchanged; no automatic switch on transient errors. A persistent outage can still stop the job; no unattended auto-resume is added. No live API or Docker integration test performed.
+
+Run the included tests with `python tests/test_transient_scene_recovery.py` from the project root (Python 3.11+). Tests use simulated errors and actual stage function definitions. No credentials are needed.

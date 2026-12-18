@@ -1,0 +1,38 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python
+venv/
+.venv/
+*.pyo
+
+# Editor
+.vscode/
+.idea/
+
+# Backup files
+*.bak
+*.log
+
+# Media files
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.mp3
+*.wav
+
+# Generated files
+outputs/
+temp/

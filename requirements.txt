@@ -1,0 +1,15 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+requests>=2.32,<3
+numpy>=1.26,<3
+opencv-python-headless>=4.10,<5
+scenedetect>=0.6.4,<0.8
+faster-whisper>=1.1,<2
+Pillow>=11,<13
+ipython>=8,<10
+PyYAML>=6,<7
+jsonschema>=4.23,<5
+google-genai>=1.30,<3
+
+tzdata>=2025.1

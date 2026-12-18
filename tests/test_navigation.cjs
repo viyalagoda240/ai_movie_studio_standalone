@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const pages=['projects','gemini','processing'].map(page=>({dataset:{page},hidden:false}));
+const nav=pages.map(({dataset:{page}})=>({dataset:{route:page},attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}}));
+const nodes={};let scrolled=0;const listeners={};
+const location={pathname:'/',hash:''};const setURL=url=>{[location.pathname,location.hash='']=url.split('#');if(location.hash)location.hash='#'+location.hash};const history={pushState(a,b,url){setURL(url)},replaceState(a,b,url){setURL(url)}};
+const window={scrollTo(){},addEventListener(k,f){listeners[k]=f}};const document={querySelectorAll:s=>s==='[data-page]'?pages:nav,getElementById:id=>nodes[id]??=( {textContent:'',scrollIntoView(){scrolled++}} ),addEventListener(k,f){listeners[k]=f}};
+vm.runInNewContext(fs.readFileSync('studio/static/navigation.js','utf8'),{window,document,location,history,URL});
+function verify(p){assert.equal(location.pathname,'/'+p);assert.equal(pages.filter(n=>!n.hidden).length,1);assert.equal(pages.find(n=>!n.hidden).dataset.page,p);assert.equal(nav.filter(n=>n.attrs['aria-current']==='page').length,1);assert.equal(nav.find(n=>n.attrs['aria-current']==='page').dataset.route,p)}
+verify('projects');window.studioNavigate('gemini');verify('gemini');window.studioNavigate('processing');verify('processing');setURL('/gemini');listeners.popstate();verify('gemini');window.studioNavigate('projects','#create');verify('projects');assert.equal(location.hash,'#create');assert.equal(scrolled,1);setURL('/#details');listeners.popstate();verify('processing');setURL('/#constructor');listeners.popstate();verify('projects');console.log('PASS: simulated routing, exclusive views, active menu, history and legacy links');
